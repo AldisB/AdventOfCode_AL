@@ -1,6 +1,6 @@
 namespace ABI.AOC;
 
-codeunit 52000 "2026 Day 1 AOC"
+codeunit 52000 "2026 Day 1 part 1 AOC"
 {
     TableNo = "Puzzle AOC";
 

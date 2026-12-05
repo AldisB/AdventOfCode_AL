@@ -13,6 +13,7 @@ table 52000 "Puzzle AOC"
         {
             Caption = 'ID';
             ToolTip = 'Specifies the value of the ID field.';
+            AutoIncrement = true;
         }
         field(2; Year; Integer)
         {
@@ -43,5 +44,7 @@ table 52000 "Puzzle AOC"
         {
             Clustered = true;
         }
+        key(YearDay; Year, Day)
+        { }
     }
 }
