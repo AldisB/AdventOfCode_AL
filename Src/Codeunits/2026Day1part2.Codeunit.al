@@ -78,7 +78,6 @@ codeunit 52004 "2026 Day 1 part 2 AOC"
     local procedure reorderarrays(var MinValue: array[3] of Integer; var IDs: array[3] of Integer);
     var
         i, tempInt : integer;
-
     begin
         for i := 1 to 2 do
             if MinValue[i] < MinValue[i + 1] then begin
