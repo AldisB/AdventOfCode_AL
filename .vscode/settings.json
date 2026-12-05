@@ -1,12 +1,9 @@
 {
-    "al.assemblyProbingPaths":  [
-        "./.netpackages",
-        "C:\\DLLs\\BC21CU04\\.netPackages"
-    ],
     "al.enableCodeAnalysis": true,
     "al.codeAnalyzers": [
         "${CodeCop}",
+        "${UICop}",
         "${PerTenantExtensionCop}",
-        "${UICop}"
+        "${analyzerFolder}BusinessCentral.LinterCop.dll"
     ]
 }

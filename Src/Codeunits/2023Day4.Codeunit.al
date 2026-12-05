@@ -1,6 +1,9 @@
+namespace ABI.AOC;
+
 codeunit 52003 "2023 Day 4 AOC"
 {
     TableNo = "Puzzle AOC";
+
 
     trigger OnRun()
     var
@@ -11,7 +14,10 @@ codeunit 52003 "2023 Day 4 AOC"
         Line: Text;
         AllLines: List of [List of [Text]];
     begin
-        Rec."Puzzle Imput".CreateInStream(SourceInStream);
+        NavApp.GetResource(rec.Resource, SourceInStream, TextEncoding::UTF8);
+        if SourceInStream.Length = 0 then
+            exit;
+
         //Create list of subsets
         while not SourceInStream.EOS do begin
             SourceInStream.ReadText(Line);

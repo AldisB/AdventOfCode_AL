@@ -1,39 +1,45 @@
+namespace ABI.AOC;
+
+using System.Reflection;
+
 table 52000 "Puzzle AOC"
 {
     Caption = 'Puzzle';
-    DataClassification = ToBeClassified;
+    DataClassification = CustomerContent;
 
     fields
     {
-        field(1; Year; Integer)
+        field(1; ID; Integer)
+        {
+            Caption = 'ID';
+            ToolTip = 'Specifies the value of the ID field.';
+        }
+        field(2; Year; Integer)
         {
             Caption = 'Year';
-            DataClassification = ToBeClassified;
+            ToolTip = 'Specifies the value of the Year field.';
         }
-        field(2; Day; Integer)
+        field(3; Day; Integer)
         {
             Caption = 'Day';
-            DataClassification = ToBeClassified;
+            ToolTip = 'Specifies the value of the Day field.';
         }
-        field(3; URL; Text[1024])
+        field(4; Resource; Text[1024])
         {
-            Caption = 'URL to puzzle text and file';
-            ExtendedDatatype = URL;
+            Caption = 'URL to puzzle resource file';
+            ToolTip = 'Specifies the value of the URL to puzzle resource file.';
         }
-        field(4; "Answer Codeunit"; Integer)
+        field(5; "Answer Codeunit"; Integer)
         {
             Caption = 'Answer Codeunit';
-            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Codeunit));
-        }
-        field(5; "Puzzle Imput"; Blob)
-        {
-            Caption = 'Puzzle Imput';
+            ToolTip = 'Specifies the value of the Answer Codeunit field.';
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Codeunit), "Object ID" = filter(52000 .. 52999));
         }
     }
 
     keys
     {
-        key(PK; Year, Day)
+        key(PK; ID)
         {
             Clustered = true;
         }

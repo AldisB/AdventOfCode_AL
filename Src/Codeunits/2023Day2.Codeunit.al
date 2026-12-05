@@ -1,3 +1,5 @@
+namespace ABI.AOC;
+
 codeunit 52001 "2023 Day 2 AOC"
 {
     TableNo = "Puzzle AOC";
@@ -12,8 +14,12 @@ codeunit 52001 "2023 Day 2 AOC"
         LineElements: List of [Text];
         Line: Text;
     begin
+        NavApp.GetResource(rec.Resource, SourceInStream, TextEncoding::UTF8);
+
         InitLimit();
-        Rec."Puzzle Imput".CreateInStream(SourceInStream);
+        if SourceInStream.Length = 0 then
+            exit;
+
         //Create list of subsets
         while not SourceInStream.EOS do begin
             SourceInStream.ReadText(Line);
@@ -83,25 +89,26 @@ codeunit 52001 "2023 Day 2 AOC"
         exit(CubeValue);
     end;
 
-    local procedure isPossible(CurrentGame: Dictionary of [Text, Integer]): Boolean
-    begin
-        if not isColorPossible(CurrentGame, 'red') then
-            exit(false);
-        if not isColorPossible(CurrentGame, 'green') then
-            exit(false);
-        if not isColorPossible(CurrentGame, 'blue') then
-            exit(false);
-        exit(true);
-    end;
+    // Part I
+    // local procedure isPossible(CurrentGame: Dictionary of [Text, Integer]): Boolean
+    // begin
+    //     if not isColorPossible(CurrentGame, 'red') then
+    //         exit(false);
+    //     if not isColorPossible(CurrentGame, 'green') then
+    //         exit(false);
+    //     if not isColorPossible(CurrentGame, 'blue') then
+    //         exit(false);
+    //     exit(true);
+    // end;
 
-    local procedure isColorPossible(CurrentGame: Dictionary of [Text, Integer]; colro: Text): Boolean;
-    begin
-        if CurrentGame.ContainsKey(colro) then
-            if CurrentGame.Get(colro) > Limit.Get(colro) then
-                exit(false);
+    // local procedure isColorPossible(CurrentGame: Dictionary of [Text, Integer]; colro: Text): Boolean;
+    // begin
+    //     if CurrentGame.ContainsKey(colro) then
+    //         if CurrentGame.Get(colro) > Limit.Get(colro) then
+    //             exit(false);
 
-        exit(true);
-    end;
+    //     exit(true);
+    // end;
 
     local procedure InitLimit()
     begin
@@ -109,4 +116,5 @@ codeunit 52001 "2023 Day 2 AOC"
         Limit.Add('green', 13);
         Limit.Add('blue', 14);
     end;
+
 }

@@ -1,3 +1,5 @@
+namespace ABI.AOC;
+
 page 52000 "Adventure of Code AOC"
 {
     ApplicationArea = All;
@@ -14,23 +16,15 @@ page 52000 "Adventure of Code AOC"
             {
                 field(Year; Rec.Year)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Year field.';
                 }
                 field(Day; Rec.Day)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Day field.';
                 }
-                field(URL; Rec.URL)
+                field(Resource; Rec.Resource)
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the URL to puzzle text and file field.';
                 }
                 field("Answer Codeunit"; Rec."Answer Codeunit")
                 {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Answer Codeunit field.';
                 }
             }
         }
@@ -39,43 +33,24 @@ page 52000 "Adventure of Code AOC"
     {
         area(Processing)
         {
-            action(ImportPuzle)
+            action(GetResult)
             {
                 ApplicationArea = All;
-                Caption = 'Import Puzzle';
-                Image = Questionaire;
-                ToolTip = 'Import Puzzle';
+                Caption = 'Get result';
+                Image = Approve;
+                ToolTip = 'Get result from selecte codeunit';
 
                 trigger OnAction()
-                var
-                    ImportWaterReadings: Codeunit "Adventure of Code Mgt. AOC";
                 begin
-                    ImportWaterReadings.SelectAndImportPuzzle(Rec);
-                end;
-            }
-            action(RemovePuzleInput)
-            {
-                ApplicationArea = All;
-                Caption = 'Remove Puzzle Input';
-                Image = Delete;
-                ToolTip = 'Remove Puzzle Input';
-
-                trigger OnAction()
-                var
-                    ImportWaterReadings: Codeunit "Adventure of Code Mgt. AOC";
-                begin
-                    ImportWaterReadings.RemovePuzzleInput(Rec);
+                    Codeunit.Run(Rec."Answer Codeunit", Rec)
                 end;
             }
         }
         area(Promoted)
         {
-            actionref(ImportPuzle_Promoted; ImportPuzle)
+            actionref(GetResult_Promoted; GetResult)
             {
             }
         }
     }
-    trigger OnOpenPage()
-    begin
-    end;
 }

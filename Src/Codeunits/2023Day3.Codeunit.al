@@ -1,3 +1,5 @@
+namespace ABI.AOC;
+
 codeunit 52002 "2023 Day 3 AOC"
 {
     TableNo = "Puzzle AOC";
@@ -5,8 +7,8 @@ codeunit 52002 "2023 Day 3 AOC"
     var
         Lines: List of [Text];
         SetofLines: List of [List of [Text]];
-        StarCoordinate: Dictionary of [Text, Integer];
-        sumofpartnumbers: integer;
+    // StarCoordinate: Dictionary of [Text, Integer];
+    // sumofpartnumbers: integer;
 
     trigger OnRun()
     var
@@ -15,7 +17,9 @@ codeunit 52002 "2023 Day 3 AOC"
         Line: Text;
         number: Dictionary of [Text, Integer];
     begin
-        Rec."Puzzle Imput".CreateInStream(SourceInStream);
+        NavApp.GetResource(rec.Resource, SourceInStream, TextEncoding::UTF8);
+        if SourceInStream.Length = 0 then
+            exit;
         //Split line by chars and add to list - create matrix of chars 140x140
         while not SourceInStream.EOS do begin
             SourceInStream.ReadText(Line);
@@ -29,82 +33,80 @@ codeunit 52002 "2023 Day 3 AOC"
         for i := 1 to SetofLines.Count() do begin
             Lines := SetofLines.Get(i);
             for j := 1 to Lines.Count() do
-                if isNumber(Lines.Get(j)) then begin
+                if isNumber(CopyStr(Lines.Get(j), 1, 1)) then begin
                     number.Add('FromX', j);
                     number.Add('Number', getNumber(j, Lines.Get(j)));
                     number.Add('ToX', j);
 
-                    //Check if number is part number
-                    if isPartNumber(i, number) then begin
-                        //Part I
-                        //sumofpartnumbers += number.Get('Number');
+                    //Part ICheck if number is part number
+                    // if isPartNumber(i, number) then
+                    //     sumofpartnumbers += number.Get('Number');
 
-                    end;
                     clear(number);
                     Lines := SetofLines.Get(i);
                 end;
         end;
-        Message(format(sumofpartnumbers));
+        // Message(format(sumofpartnumbers));
     end;
 
-    local procedure isPartNumber(y: integer; number: Dictionary of [Text, Integer]): Boolean
-    var
-        i: integer;
-    begin
-        //check if any symbol around number is not dot
-        if number.Get('FromX') > 1 then
-            if not isDot(number.Get('FromX') - 1, y, number.Get('Number')) then
-                exit(true);
+    // local procedure isPartNumber(y: integer; number: Dictionary of [Text, Integer]): Boolean
+    // var
+    //     i: integer;
+    // begin
+    //     //check if any symbol around number is not dot
+    //     if number.Get('FromX') > 1 then
+    //         if not isDot(number.Get('FromX') - 1, y, number.Get('Number')) then
+    //             exit(true);
 
-        if number.Get('ToX') < Lines.Count then
-            if not isDot(number.Get('ToX') + 1, y, number.Get('Number')) then
-                exit(true);
+    //     if number.Get('ToX') < Lines.Count then
+    //         if not isDot(number.Get('ToX') + 1, y, number.Get('Number')) then
+    //             exit(true);
 
-        //if number is first in line
-        if number.Get('FromX') = 1 then
-            number.Set('FromX', 2);
+    //     //if number is first in line
+    //     if number.Get('FromX') = 1 then
+    //         number.Set('FromX', 2);
 
-        //if number is last in line
-        if number.Get('ToX') = Lines.Count then
-            number.Set('ToX', Lines.Count - 1);
+    //     //if number is last in line
+    //     if number.Get('ToX') = Lines.Count then
+    //         number.Set('ToX', Lines.Count - 1);
 
-        if y > 1 then
-            for i := number.Get('FromX') - 1 to number.Get('ToX') + 1 do
-                if not isDot(i, y - 1, number.Get('Number')) then
-                    exit(true);
+    //     if y > 1 then
+    //         for i := number.Get('FromX') - 1 to number.Get('ToX') + 1 do
+    //             if not isDot(i, y - 1, number.Get('Number')) then
+    //                 exit(true);
 
-        if (y < SetofLines.Count) then
-            for i := number.Get('FromX') - 1 to number.Get('ToX') + 1 do
-                if not isDot(i, y + 1, number.Get('Number')) then
-                    exit(true);
+    //     if (y < SetofLines.Count) then
+    //         for i := number.Get('FromX') - 1 to number.Get('ToX') + 1 do
+    //             if not isDot(i, y + 1, number.Get('Number')) then
+    //                 exit(true);
 
-        exit(false);
-    end;
+    //     exit(false);
+    // end;
 
     // Part I local procedure isDot(x: Integer; y: integer): Boolean
-    local procedure isDot(x: Integer; y: integer; CurrentNumber: Integer): Boolean
-    var
-        secondcog: integer; //Part II
-    begin
-        Lines := SetofLines.Get(y);
-        //Part I
-        // if Lines.Get(x) = '.' then
-        //     exit(true);
+    // local procedure isDot(x: Integer; y: integer; CurrentNumber: Integer): Boolean
+    // var
+    //     secondcog: integer; //Part II
+    // begin
+    //     Lines := SetofLines.Get(y);
+    //     //Part I
+    //     // if Lines.Get(x) = '.' then
+    //     //     exit(true);
 
-        // exit(false);
+    //     // exit(false);
 
-        //Part II
-        if Lines.Get(x) = '*' then begin
-            if StarCoordinate.ContainsKey(format(x) + ';' + Format(y)) then begin
-                StarCoordinate.Get(format(x) + ';' + Format(y), secondcog);
-                sumofpartnumbers += (secondcog * CurrentNumber);
-            end else
-                StarCoordinate.Add(format(x) + ';' + Format(y), CurrentNumber);
-            exit(false)
-        end;
+    //     //Part II
+    //     if Lines.Get(x) = '*' then begin
+    //         if StarCoordinate.ContainsKey(format(x) + ';' + Format(y)) then begin
+    //             StarCoordinate.Get(format(x) + ';' + Format(y), secondcog);
+    //             sumofpartnumbers += (secondcog * CurrentNumber);
+    //         end else
+    //             StarCoordinate.Add(format(x) + ';' + Format(y), CurrentNumber);
+    //         exit(false)
+    //     end;
 
-        exit(true);
-    end;
+    //     exit(true);
+    // end;
 
     local procedure getNumber(var j: Integer; currentnumber: Text): Integer
     var
@@ -112,7 +114,7 @@ codeunit 52002 "2023 Day 3 AOC"
         i: integer;
     begin
         for i := j + 1 to Lines.Count do
-            if isNumber(Lines.Get(i)) then begin
+            if isNumber(CopyStr(Lines.Get(i), 1, 1)) then begin
                 currentnumber += Lines.Get(i);
                 j += 1;
             end else
