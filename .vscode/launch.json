@@ -17,7 +17,7 @@
       "longRunningSqlStatementsThreshold": 500,
       "numberOfSqlStatements": 10,
       "tenant": "8e034d6c-5ddf-4de9-8424-844e070d83a2"
-      , "schemaUpdateMode": "ForceSync"
+      // , "schemaUpdateMode": "ForceSync"
     }
   ]
 }
