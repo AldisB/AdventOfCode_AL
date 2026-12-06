@@ -18,7 +18,7 @@ codeunit 52006 "2026 Day 2 part 2 AOC"
         SourceInStream.ReadText(Path);
         Path := Path.Trim();
 
-        Score := GetScore(Path);
+        Score := MultiplyLognestPaths(Path);
 
         Message(Format(Score));
     end;
@@ -81,5 +81,67 @@ codeunit 52006 "2026 Day 2 part 2 AOC"
                 exit(6);
 
         end;
+    end;
+
+    local procedure CreateLongestPathForSinglePosition(Position: array[6] of Integer; var Score: Integer): Text[6];
+    var
+        i: integer;
+        Path: Text[6];
+    begin
+        Path := 'r';
+
+        for i := 6 downto 2 do
+            if Position[i] > 0 then begin
+                case i of
+                    6:
+                        Path += 'v';
+                    5:
+                        Path += 'b';
+                    4:
+                        Path += 'g';
+                    3:
+                        Path += 'y';
+                    2:
+                        Path += 'o';
+                end;
+                if Position[i] - 1 > 0 then
+                    Score += 6 * (Position[i] - 1);
+            end;
+
+        if Position[1] > 0 then
+            Score += 6 * Position[1];
+
+        exit(Path);
+    end;
+
+    local procedure MultiplyLognestPaths(Path: text): Integer
+    var
+        Score, TotalSteps, CurrentPosition : Integer;
+        Postition: array[6] of Integer;
+    begin
+        TotalSteps := StrLen(Path);
+        CurrentPosition := 1;
+        while CurrentPosition <= TotalSteps do begin
+            Case Path[CurrentPosition] of
+                'r':
+                    Postition[1] += 1;
+                'o':
+                    Postition[2] += 1;
+                'y':
+                    Postition[3] += 1;
+                'g':
+                    Postition[4] += 1;
+                'b':
+                    Postition[5] += 1;
+                'v':
+                    Postition[6] += 1;
+            end;
+            CurrentPosition += 1;
+        end;
+
+        Path := CreateLongestPathForSinglePosition(Postition, Score);
+        Score += GetScore(Path);
+
+        exit(Score);
     end;
 }
